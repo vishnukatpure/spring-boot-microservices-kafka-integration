@@ -2,6 +2,7 @@ package com.kafka.microservice_producer.api_rate_limit;
 
 import java.time.Duration;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +17,8 @@ public class ApiRateLimitRedisService implements ApiRateLimitService {
 	private final ApiRateLimitProperties properties;
 	private final ProxyManager<String> proxyManager;
 
-	public ApiRateLimitRedisService(ApiRateLimitProperties properties, ProxyManager<String> proxyManager) {
+	public ApiRateLimitRedisService(ApiRateLimitProperties properties,
+			@Qualifier("apiRateLimitProxyManager") ProxyManager<String> proxyManager) {
 		this.properties = properties;
 		this.proxyManager = proxyManager;
 	}

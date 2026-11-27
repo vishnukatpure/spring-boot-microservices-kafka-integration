@@ -1,9 +1,12 @@
 package com.kafka.microservice_producer.config;
 
+import java.time.Duration;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import io.github.bucket4j.distributed.ExpirationAfterWriteStrategy;
 import io.github.bucket4j.distributed.proxy.ProxyManager;
 import io.github.bucket4j.redis.lettuce.Bucket4jLettuce;
 import io.lettuce.core.RedisClient;
@@ -32,8 +35,17 @@ public class Bucket4jConfig {
 		return redisClient.connect(codec);
 	}
 
-	@Bean
+	// Different config can be used for different expiration time
+	@Bean("bucketProxyManager")
 	ProxyManager<String> bucketProxyManager(StatefulRedisConnection<String, byte[]> connection) {
 		return Bucket4jLettuce.casBasedBuilder(connection).build();
+	}
+
+	@Bean("apiRateLimitProxyManager")
+	ProxyManager<String> apiRateLimitProxyManager(StatefulRedisConnection<String, byte[]> connection) {
+		return Bucket4jLettuce.casBasedBuilder(connection)
+				.expirationAfterWrite(
+						ExpirationAfterWriteStrategy.basedOnTimeForRefillingBucketUpToMax(Duration.ofMinutes(2)))
+				.build();
 	}
 }

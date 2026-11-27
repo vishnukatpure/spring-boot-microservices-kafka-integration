@@ -16,5 +16,8 @@ public class RequestInterceptorConfig implements WebMvcConfigurer {
 	@Override
 	public void addInterceptors(InterceptorRegistry registry) {
 		registry.addInterceptor(requestInterceptor);
+		/*
+		 * .addPathPatterns("/api/**"); .excludePathPatterns("/api/auth/**");
+		 */
 	}
 }
