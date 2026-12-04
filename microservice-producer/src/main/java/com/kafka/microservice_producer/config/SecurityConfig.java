@@ -25,7 +25,7 @@ public class SecurityConfig {
 		http.authorizeHttpRequests(auth -> auth
 
 				.requestMatchers("/non-secured/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**",
-						"/actuator/health", "/actuator/info")
+						"/actuator/health", "/actuator/info", "/actuator/startup")
 				.permitAll()
 
 				.requestMatchers("/actuator/**").hasAnyRole("ADMIN")

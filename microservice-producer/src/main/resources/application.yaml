@@ -65,7 +65,7 @@ management:
     endpoints:
         web:
             exposure:
-                include: health,info,metrics
+                include: health,info,metrics,startup
     endpoint:
         health:
             show-details: when_authorized
