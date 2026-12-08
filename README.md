@@ -189,12 +189,11 @@ http://localhost:8081/swagger-ui/index.html
 | **File Storage – Database / S3** | Implemented a pluggable file storage service with support for storing and retrieving files from both the database and Amazon S3. The storage implementation can be switched using `application-config.yaml`. |
 | **Environment-Based Configuration** | Removed sensitive and environment-specific properties from `application.yaml` and externalized configuration using environment variables, improving security and simplifying configuration management across environments. |
 | **Kafka UI** | Used (https://www.kafkatool.com/download.html) offset explorer to view/list topics, groups, partition, messages . |
-| **Docker Compose** | Containerized and orchestrated Kafka and Redis services using docker-compose.yaml, enabling consistent and simplified development environment setup. |
 | **Redis Caching** | Integrated Redis with Spring Cache for high-performance caching of frequently accessed data, reducing database load and improving API response time. |
-| **Spring Cache** | Implemented @Cacheable, @CachePut, and @CacheEvict for database operations such as findById(), with Redis-backed cache storage and TTL-based expiration. |
+| **Spring Cache** | Implemented @Cacheable, @CachePut, and @CacheEvict for database operations such as findById(), with Redis-backed cache storage and TTL-based expiration of 30 minutes for Person entity. |
 | **Distributed Tracing and Correlation IDs** | Implemented distributed tracing using `correlationId` propagation from Producer to Consumer through Kafka message headers and MDC-based logging. |
-| **Docker Support** | Added Docker Compose support for Kafka, Redis, Producer, and Notification Consumer with persistent Kafka/Redis volumes, application log bind mounts, and separate internal/external Kafka networking. |
-| **Interceptor ** | RequestInterceptor class is an additional component that will intercept every request and response dispatch and perform some operations on it. |
+| **Docker Support** | Containerized and orchestrated Kafka, Redis, Producer, and Notification Consumer with persistent Kafka/Redis volumes, application log bind mounts, and separate internal/external Kafka networking. |
+| **Interceptor ** | RequestInterceptor.java class is an additional component that will intercept every request and response dispatch and perform some operations on it. |
 
 ## 
 ## Docker Support

@@ -1,5 +1,7 @@
 package com.kafka.microservice_producer.services;
 
+import java.time.Duration;
+
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -10,6 +12,10 @@ public class RedisService {
 
 	public RedisService(StringRedisTemplate redisTemplate) {
 		this.redisTemplate = redisTemplate;
+	}
+
+	public void saveWithTTL(String key, String value) {
+		redisTemplate.opsForValue().set(key, value, Duration.ofMinutes(10));
 	}
 
 	public void save(String key, String value) {
